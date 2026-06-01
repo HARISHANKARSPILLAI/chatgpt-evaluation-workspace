@@ -44,7 +44,11 @@ export default function EvalPanel({
 
   const handleSetTab = (i: number) => {
     setActiveTab(i)
-    setVisited((prev) => new Set([...prev, i]))
+    setVisited((prev) => {
+  const next = new Set(prev)
+  next.add(i)
+  return next
+})
   }
 
   const handleRevise = () => {
